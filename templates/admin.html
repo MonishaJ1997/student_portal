@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+<h2 class="text-center mb-4">Admin Panel</h2>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Course</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for student in students %}
+    <tr>
+      <td>{{ student.name }}</td>
+      <td>{{ student.email }}</td>
+      <td>{{ student.course }}</td>
+
+      <td>
+        {% if student.status == 'Approved' %}
+          <span class="badge bg-success">{{ student.status }}</span>
+        {% elif student.status == 'Rejected' %}
+          <span class="badge bg-danger">{{ student.status }}</span>
+        {% else %}
+          <span class="badge bg-warning text-dark">{{ student.status }}</span>
+        {% endif %}
+      </td>
+
+      <td>
+        {% if student.status == 'Pending' %}
+          <a href="{{ url_for('approve', id=student.id) }}" class="btn btn-success btn-sm">Approve</a>
+          <a href="{{ url_for('reject', id=student.id) }}" class="btn btn-danger btn-sm">Reject</a>
+        {% else %}
+          <span class="text-muted">No Action</span>
+        {% endif %}
+
+        <!-- Delete button -->
+        <a href="{{ url_for('delete_student', id=student.id) }}" 
+           class="btn btn-outline-danger btn-sm ms-2"
+           onclick="return confirm('Are you sure you want to delete this student?');">
+           Delete
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

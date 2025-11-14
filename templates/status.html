@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Check Status{% endblock %}
+{% block content %}
+<div class="card shadow p-4 col-md-6 mx-auto mt-4">
+  <h3 class="text-center mb-3">Check Application Status</h3>
+  <form method="POST">
+    <input type="email" name="email" class="form-control mb-3" placeholder="Enter your registered email" required>
+    <button class="btn btn-info w-100">Check Status</button>
+  </form>
+
+  {% if student %}
+    <hr>
+    <div class="mt-3">
+      <p><strong>Name:</strong> {{ student.name }}</p>
+      <p><strong>Course:</strong> {{ student.course }}</p>
+      <p><strong>Status:</strong>
+        {% if student.status == 'Approved' %}
+          <span class="badge bg-success">{{ student.status }}</span>
+        {% elif student.status == 'Rejected' %}
+          <span class="badge bg-danger">{{ student.status }}</span>
+        {% else %}
+          <span class="badge bg-warning text-dark">{{ student.status }}</span>
+        {% endif %}
+      </p>
+    </div>
+  {% elif searched %}
+    <p class="text-danger mt-3 text-center">No record found for that email.</p>
+  {% endif %}
+</div>
+{% endblock %}
